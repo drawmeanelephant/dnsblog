@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Run tests
+        run: go test -race -count=1 ./...
+
+      - name: Build release archives
+        env:
+          VERSION: ${{ github.ref_name }}
+        run: |
+          mkdir -p dist
+          LDFLAGS="-s -w -X github.com/drawmeanelephant/dnsblog/internal/cli.Version=${VERSION}"
+          for target in darwin/arm64 darwin/amd64 linux/amd64 linux/arm64 windows/amd64 windows/arm64; do
+            GOOS=${target%/*}
+            GOARCH=${target#*/}
+            EXT=""
+            if [ "$GOOS" = "windows" ]; then EXT=".exe"; fi
+            OUT="dnsblog_${VERSION}_${GOOS}_${GOARCH}"
+            mkdir -p "dist/${OUT}"
+            GOOS=$GOOS GOARCH=$GOARCH CGO_ENABLED=0 go build -ldflags "$LDFLAGS" -o "dist/${OUT}/dnsblog${EXT}" ./cmd/dnsblog
+            cp README.md LICENSE docs/PROTOCOL.md "dist/${OUT}/"
+            if [ "$GOOS" = "windows" ]; then
+              (cd dist && zip -r "${OUT}.zip" "${OUT}")
+            else
+              tar -C dist -czf "dist/${OUT}.tar.gz" "${OUT}"
+            fi
+            rm -rf "dist/${OUT}"
+          done
+          (cd dist && sha256sum *.tar.gz *.zip > checksums.txt)
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/checksums.txt

@@ -1,0 +1,37 @@
+{
+  "protocol": "dnsblog/1",
+  "domain": "example.org",
+  "escape_vectors": [
+    {
+      "raw": "Simple Title",
+      "escaped": "Simple Title"
+    },
+    {
+      "raw": "a=b; \"c\" \\d %e",
+      "escaped": "a%3Db%3B %22c%22 %5Cd %25e"
+    },
+    {
+      "raw": "Café ☕ 🌍",
+      "escaped": "Caf%C3%A9 %E2%98%95 %F0%9F%8C%8D"
+    }
+  ],
+  "blog_meta_txt": "v=dnsblog/1;title=DNS Dispatch;desc=The web is optional%3B DNS%3Denough.;author=Ada Lovelace;lang=en;pk=ktest01:A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+  "signing_seed_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "canonical_signing_payload": "DNSBLOG/1-SIG\ndomain=example.org\nid=2026-12-03-the-web-is-optional-493c9c87\nts=2026-12-03T18:00:00Z\ntitle=The Web Is Optional %F0%9F%8C%8D\nauthor=Ada Lovelace\nct=text/markdown\nsize=99\nsha256=493c9c87f00d6926b395270f45a6b4c4776ad7b76db8ed6bf17a112470aa96a9",
+  "signed_post": {
+    "post_id": "2026-12-03-the-web-is-optional-493c9c87",
+    "manifest_txt": "v=dnsblog/1;id=2026-12-03-the-web-is-optional-493c9c87;title=The Web Is Optional %F0%9F%8C%8D;ts=2026-12-03T18:00:00Z;author=Ada Lovelace;summary=Canonical DNSBLOG/1 test vector;tags=dns,spec;ct=text/markdown;enc=b64u;chunks=1;size=99;csize=99;sha256=493c9c87f00d6926b395270f45a6b4c4776ad7b76db8ed6bf17a112470aa96a9;kid=ktest01;sig=B0r-9sasWOGHLYw7FatxZHVGFcS5HdyWN7G25oOYV2LhBP3-CI5gX0Uc8iUMVqnmjIvhcweUoDImdr2Gm8-CDw",
+    "chunk_rrsets": [
+      [
+        "v=dnsblog/1;i=0;p=1/2;d=b3ZlciBETlMgVFhUIHJlY29yZHMg4oCUIGNhZsOpIOKYlS4K",
+        "v=dnsblog/1;i=0;p=0/2;d=IyBUaGUgV2ViIElzIE9wdGlvbmFsIPCfjI0KClB1Ymxpc2hpbmcgcGxhaW4gdGV4dCBhbmQgTWFya2Rvd24g"
+      ]
+    ],
+    "expected_body": "# The Web Is Optional 🌍\n\nPublishing plain text and Markdown over DNS TXT records — café ☕.\n"
+  },
+  "latest_txt": "v=dnsblog/1;id=2026-12-03-the-web-is-optional-493c9c87;ts=2026-12-03T18:00:00Z;title=The Web Is Optional %F0%9F%8C%8D;sha256=493c9c87f00d6926b395270f45a6b4c4776ad7b76db8ed6bf17a112470aa96a9;seq=1",
+  "archive_index_txt": "v=dnsblog/1;pages=1;total=1;seq=1;updated=2026-12-03T18:00:00Z",
+  "archive_page0_rrset": [
+    "v=dnsblog/1;page=0;seq=1;n=1;e0=2026-12-03-the-web-is-optional-493c9c87|2026-12-03T18:00:00Z|The Web Is Optional %F0%9F%8C%8D"
+  ]
+}

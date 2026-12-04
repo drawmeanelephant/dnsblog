@@ -1,0 +1,11 @@
+# Compiled binaries & build artifacts
+/dnsblog
+/dnsblog.exe
+/dist/
+
+# Private signing keys & local workspace secrets
+.dnsblog/
+*.token
+
+# macOS
+.DS_Store
